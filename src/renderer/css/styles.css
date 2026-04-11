@@ -1,0 +1,840 @@
+/* ========================================
+   NEO-NOIR GLASS MONITOR DESIGN TOKENS
+   ENHANCED TRANSPARENCY & GLASSMORPHISM
+   ======================================== */
+:root {
+  /* Backgrounds */
+  --bg-void: #0a0b0e;
+  --bg-surface: #111214;
+  --bg-card: #141518;
+  --bg-card-hover: #1a1b1f;
+  --bg-sidebar: #0d0e10;
+  --bg-tertiary: #18191c;
+  --bg-input: #18191c;
+  --bg-modal: rgba(10, 11, 14, 0.94);
+  --bg-tooltip: #222328;
+
+  /* Typography Colors */
+  --text-primary: #e8e8ec;
+  --text-secondary: #9a9aa6;
+  --text-muted: #5c5c6a;
+  --text-dim: #44444e;
+  --text-heading: #f4f4f7;
+  --text-accent: #14b8a6;
+  --text-inverse: #0a0b0e;
+
+  /* Accent Colors */
+  --accent-teal: #14b8a6;
+  --accent-teal-dim: rgba(20, 184, 166, 0.12);
+  --accent-teal-glow: rgba(20, 184, 166, 0.25);
+  --accent-teal-hover: #0d9488;
+  --accent-blue: #06b6d4;
+  --accent-blue-dim: rgba(6, 182, 212, 0.15);
+  --accent-purple: #8b5cf6;
+  --accent-purple-dim: rgba(139, 92, 246, 0.15);
+  --accent-info: #38bdf8;
+
+  /* Status Colors */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --status-offline: #52525b;
+  --status-online: #10b981;
+  --status-busy: #ef4444;
+  --status-away: #f59e0b;
+
+  /* Borders */
+  --border-subtle: #1e1e24;
+  --border-light: #2a2a30;
+  --border-glow: rgba(20, 184, 166, 0.25);
+  --border-input: #2a2a30;
+  --border-focus: #14b8a6;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #14b8a6, #06b6d4);
+  --gradient-accent: linear-gradient(135deg, #14b8a6, #8b5cf6);
+  --gradient-card: linear-gradient(145deg, rgba(20, 21, 24, 0.85), rgba(24, 25, 28, 0.75));
+  --gradient-sidebar: linear-gradient(180deg, rgba(13, 14, 16, 0.9), rgba(10, 11, 14, 0.85));
+  --gradient-bg: linear-gradient(160deg, rgba(10, 11, 14, 0.7), rgba(15, 16, 18, 0.6));
+  --gradient-button: linear-gradient(135deg, #14b8a6, #0d9488);
+  --gradient-header: linear-gradient(90deg, #14b8a6, #06b6d4);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 16px 44px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 16px rgba(20, 184, 166, 0.15);
+  --shadow-glow-accent: 0 0 16px rgba(6, 182, 212, 0.15);
+  --shadow-inset: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  /* Border Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-button: 10px;
+  --radius-input: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* Spacing Scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Typography Scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+
+  /* Glass / Blur Effects - ENHANCED */
+  --blur-glass: 16px;
+  --blur-glass-heavy: 24px;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --glass-inner: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Scrollbar */
+  --scrollbar-thumb: #2a2a32;
+  --scrollbar-thumb-hover: #3a3a44;
+}
+
+/* ========================================
+   RESET & BASE STYLES
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: transparent !important;
+}
+
+body {
+  padding: 16px;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', Roboto, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   SCROLLBAR THEMING
+   ======================================== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+/* ========================================
+   APP CONTAINER (Enhanced Glass Panel)
+   ======================================== */
+.app-container {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  max-height: 640px;
+  /* Enhanced glassmorphism with true transparency */
+  background: var(--gradient-bg);
+  backdrop-filter: blur(var(--blur-glass-heavy)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--blur-glass-heavy)) saturate(180%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  position: relative;
+  /* Glass border effect */
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 32px var(--glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Additional glass highlight on top edge */
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  z-index: 100;
+}
+
+/* ========================================
+   WINDOW CLOSE BUTTON
+   ======================================== */
+.window-close-btn {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  width: 28px;
+  height: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: all var(--transition-fast);
+  -webkit-app-region: no-drag;
+  box-shadow: var(--shadow-sm);
+}
+
+.window-close-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--error);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+/* ========================================
+   DRAG HANDLE (Window Title Bar)
+   ======================================== */
+.drag-handle {
+  -webkit-app-region: drag;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  z-index: 50;
+}
+
+button, .btn {
+  -webkit-app-region: no-drag;
+}
+
+/* ========================================
+   CALCULATOR CONTAINER
+   ======================================== */
+.calculator {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+}
+
+/* ========================================
+   DISPLAY CONTAINER (Enhanced Glass Card)
+   ======================================== */
+.display-container {
+  /* Enhanced glassmorphism */
+  background: var(--gradient-card);
+  backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  text-align: right;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Glass effect overlay */
+.display-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--glass-bg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Inner glow effect */
+.display-container::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at center,
+    rgba(20, 184, 166, 0.03) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.display-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.operation-display {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  font-weight: 400;
+  min-height: 18px;
+  margin-bottom: var(--space-sm);
+  opacity: 0.8;
+  letter-spacing: 0.02em;
+}
+
+.display {
+  font-size: var(--font-size-3xl);
+  font-weight: 300;
+  color: var(--text-heading);
+  word-break: break-all;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 20px rgba(20, 184, 166, 0.1);
+}
+
+/* ========================================
+   BUTTONS GRID
+   ======================================== */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  flex: 1;
+}
+
+/* ========================================
+   BASE BUTTON STYLES (Enhanced Glass)
+   ======================================== */
+.btn {
+  /* Enhanced glassmorphism */
+  background: var(--gradient-card);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-button);
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 500;
+  font-family: inherit;
+  height: 60px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Glass shine effect */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 4px 16px rgba(20, 184, 166, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.btn:active {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+}
+
+/* ========================================
+   NUMBER BUTTONS
+   ======================================== */
+.btn-number {
+  background: linear-gradient(145deg, rgba(20, 21, 24, 0.7), rgba(24, 25, 28, 0.6));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-weight: 400;
+  border: 1px solid var(--glass-border);
+}
+
+.btn-number:hover {
+  background: linear-gradient(145deg, rgba(26, 27, 31, 0.8), rgba(30, 31, 36, 0.7));
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   OPERATOR BUTTONS (Teal Accent + Glow)
+   ======================================== */
+.btn-operator {
+  background: var(--accent-teal-dim);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--accent-teal);
+  font-weight: 600;
+  font-size: 22px;
+  border: 1px solid rgba(20, 184, 166, 0.25);
+  box-shadow:
+    0 0 12px rgba(20, 184, 166, 0.1),
+    inset 0 1px 0 rgba(20, 184, 166, 0.1);
+}
+
+.btn-operator:hover {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: var(--accent-teal);
+  box-shadow:
+    0 0 20px rgba(20, 184, 166, 0.3),
+    inset 0 1px 0 rgba(20, 184, 166, 0.2);
+}
+
+/* ========================================
+   FUNCTION BUTTONS
+   ======================================== */
+.btn-function {
+  background: var(--glass-bg);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text-secondary);
+  font-weight: 500;
+  border: 1px solid var(--glass-border);
+}
+
+.btn-function:hover {
+  background: var(--glass-highlight);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   DECIMAL BUTTON
+   ======================================== */
+.btn-decimal {
+  background: linear-gradient(145deg, rgba(20, 21, 24, 0.7), rgba(24, 25, 28, 0.6));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-size: 26px;
+  font-weight: 300;
+  border: 1px solid var(--glass-border);
+}
+
+.btn-decimal:hover {
+  background: linear-gradient(145deg, rgba(26, 27, 31, 0.8), rgba(30, 31, 36, 0.7));
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* ========================================
+   EQUALS BUTTON (Primary Teal Gradient + Glow)
+   ======================================== */
+.btn-equals {
+  background: var(--gradient-button);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-inverse);
+  font-weight: 600;
+  font-size: 22px;
+  grid-row: span 2;
+  height: 130px;
+  border: none;
+  box-shadow:
+    0 0 20px rgba(20, 184, 166, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn-equals:hover {
+  box-shadow:
+    0 0 30px rgba(20, 184, 166, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  filter: brightness(1.1);
+}
+
+/* ========================================
+   ZERO BUTTON SPAN
+   ======================================== */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--space-xs);
+  position: relative;
+}
+
+/* About Button — bottom-left of footer */
+.about-btn {
+  position: absolute;
+  left: 0;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  transition: color var(--transition-fast);
+  -webkit-app-region: no-drag;
+  opacity: 0.7;
+  z-index: 100;
+}
+.about-btn:hover {
+  color: var(--accent-teal);
+  opacity: 1;
+}
+
+.version {
+  font-size: var(--font-size-xs);
+  color: var(--text-dim);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* ========================================
+   ABOUT MODAL
+   ======================================== */
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 11, 14, 0.94);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: aboutFadeIn 200ms ease;
+}
+.about-overlay.active {
+  display: flex;
+}
+@keyframes aboutFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.about-modal {
+  background: linear-gradient(145deg, #141518, #18191c);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 32px 40px;
+  min-width: 320px;
+  max-width: 380px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 32px 64px rgba(0, 0, 0, 0.25);
+}
+.about-modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  pointer-events: none;
+}
+.about-close-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  color: #5c5c6a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 150ms ease;
+  z-index: 1;
+}
+.about-close-btn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+.about-app-icon {
+  width: 64px; height: 64px;
+  border-radius: 12px;
+  margin: 0 auto 16px;
+  display: block;
+}
+.about-app-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #f4f4f7;
+  margin: 0 0 4px;
+}
+.about-version {
+  font-size: 14px;
+  color: #14b8a6;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+  margin-bottom: 12px;
+}
+.about-desc {
+  font-size: 14px;
+  color: #9a9aa6;
+  margin-bottom: 12px;
+}
+.about-license {
+  font-size: 13px;
+  color: #5c5c6a;
+  margin-bottom: 16px;
+}
+.about-github-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #14b8a6, #0d9488);
+  color: #0a0b0e;
+  padding: 10px 24px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 12px;
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.25);
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+.about-github-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(20, 184, 166, 0.35);
+}
+.about-github-badge svg {
+  width: 16px; height: 16px;
+}
+.about-email {
+  font-size: 12px;
+  color: #5c5c6a;
+}
+
+/* ========================================
+   BUTTON PRESS ANIMATION
+   ======================================== */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn.pressed {
+  animation: buttonPress 0.15s ease;
+}
+
+/* ========================================
+   ERROR STATE
+   ======================================== */
+.display.error {
+  color: var(--error);
+  font-size: var(--font-size-2xl);
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 420px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-container {
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .calculator {
+    padding: var(--space-md);
+    gap: 12px;
+  }
+
+  .display {
+    font-size: 32px;
+  }
+
+  .btn {
+    height: 52px;
+    font-size: 18px;
+  }
+
+  .btn-equals {
+    height: 114px;
+  }
+
+  .buttons-grid {
+    gap: 8px;
+  }
+
+  .window-close-btn {
+    top: 20px;
+    right: 20px;
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-height: 650px) {
+  .app-container {
+    max-height: 100%;
+  }
+
+  .calculator {
+    gap: 12px;
+  }
+
+  .display-container {
+    min-height: 90px;
+    padding: var(--space-md);
+  }
+
+  .display {
+    font-size: 28px;
+  }
+
+  .btn {
+    height: 50px;
+  }
+
+  .btn-equals {
+    height: 110px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+   ======================================== */
+@media (prefers-contrast: high) {
+  :root {
+    --border-subtle: #3a3a40;
+    --border-light: #4a4a50;
+    --glass-border: rgba(255, 255, 255, 0.15);
+  }
+
+  .btn {
+    border-width: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
+   FOCUS STYLES
+   ======================================== */
+.btn:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}

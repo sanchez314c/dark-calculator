@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Window Drag Handle -->
+        <div class="drag-handle"></div>
+
+        <!-- Close Button -->
+        <button class="window-close-btn" id="close-btn" aria-label="Close window">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 1L13 13M13 1L1 13"/>
+            </svg>
+        </button>
+
+        <!-- Calculator -->
+        <div class="calculator">
+            <!-- Display Container -->
+            <div class="display-container">
+                <div class="operation-display" id="operation-display"></div>
+                <div class="display" id="display">0</div>
+            </div>
+
+            <!-- Buttons Grid -->
+            <div class="buttons-grid">
+                <button class="btn btn-function" data-action="clear">C</button>
+                <button class="btn btn-function" data-action="clear-entry">CE</button>
+                <button class="btn btn-function" data-action="backspace">⌫</button>
+                <button class="btn btn-operator" data-action="divide">÷</button>
+
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-action="multiply">×</button>
+
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-action="subtract">−</button>
+
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operator" data-action="add">+</button>
+
+                <button class="btn btn-number btn-zero" data-number="0">0</button>
+                <button class="btn btn-decimal" data-action="decimal">.</button>
+                <button class="btn btn-equals" data-action="equals">=</button>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <button class="about-btn" id="about-btn" title="About" aria-label="About">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </button>
+                <div class="version" id="version"></div>
+            </div>
+        </div>
+
+        <!-- About Modal Overlay -->
+        <div class="about-overlay" id="aboutOverlay">
+            <div class="about-modal">
+                <button class="about-close-btn" id="aboutCloseBtn" aria-label="Close">&#x2715;</button>
+                <img src="icon-titlebar.png" class="about-app-icon" alt="">
+                <h2 class="about-app-name">Dark Calculator</h2>
+                <div class="about-version" id="aboutVersion">v1.0.0</div>
+                <div class="about-desc">A modern, dark-themed calculator built with Electron</div>
+                <div class="about-license">MIT License | Jason Paul Michaels</div>
+                <a class="about-github-badge" href="#" id="aboutGithubLink">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    GitHub
+                </a>
+                <div class="about-email">software@jasonpaulmichaels.co</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
