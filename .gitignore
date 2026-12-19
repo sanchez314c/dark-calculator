@@ -194,3 +194,6 @@ dist/
 
 # Backup files
 *.backup.*
+.env.*
+!.env.example
+.venv/
